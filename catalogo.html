@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Arte Bordado</title>
+  <meta name="description" content="Explora todo el catálogo de Arte Bordado: blusas bordadas, bolsas artesanales y diseños personalizados.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-text">
+        <p class="eyebrow" data-i18n="catalog.hero.eyebrow">Puntada a puntada</p>
+        <h1 data-i18n="catalog.hero.title" data-i18n-html="true">Nuestro <span>Catálogo</span></h1>
+        <p data-i18n="catalog.hero.desc">Blusas, bolsas y accesorios bordados a mano. Cada pieza es única. ¿No encuentras lo que buscas? Lo bordamos para ti.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-strip">
+    <div class="filter-inner">
+      <div class="filter-cats" id="filter-cats">
+        <button class="filter-btn active" data-cat="todos" data-i18n="catalog.filters.all">Todos</button>
+        <button class="filter-btn" data-cat="blusas" data-i18n="catalog.filters.blusas">Blusas</button>
+        <button class="filter-btn" data-cat="bolsas" data-i18n="catalog.filters.bolsas">Bolsas</button>
+        <button class="filter-btn" data-cat="personalizados" data-i18n="catalog.filters.personalizados">Personalizados</button>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar..." data-i18n-placeholder="catalog.searchPlaceholder">
+      </div>
+    </div>
+  </div>
+
+  <section class="catalog-container">
+    <div class="container" style="padding-top:40px;">
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Los productos se cargarán aquí -->
+        <div style="text-align:center; padding:40px;">Cargando productos...</div>
+      </div>
+      <div class="no-results" id="no-results" style="display:none;">
+        <h3>No encontramos productos</h3>
+        <p>Podemos bordarlo especialmente para ti. ¡Escríbenos!</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(135deg, var(--sand), rgba(217,179,136,0.2)); padding: 64px 5%; text-align: center;">
+    <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;">¿Buscas algo personalizado?</h3>
+    <p style="color:var(--gray);margin-bottom:28px;">Nombres, iniciales, frases o tu propio diseño. Te ayudamos a crearlo.</p>
+    <a href="https://wa.me/521234567890?text=Hola!%20Quiero%20un%20bordado%20personalizado" target="_blank" class="btn btn-terracota">Cotizar por WhatsApp</a>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <!-- SCRIPTS EN ORDEN CORRECTO -->
+  <script src="js/config.js"></script>
+  <script src="js/languages.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Esperar a que todo el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Catalogo.html: DOM listo');
+      
+      // Renderizar header y footer
+      if(typeof renderHeader !== 'undefined') {
+        renderHeader('catalogo.html');
+      } else {
+        console.error('❌ renderHeader no está definida');
+      }
+      
+      if(typeof renderFooter !== 'undefined') {
+        renderFooter();
+      }
+      
+      // Renderizar WhatsApp flotante
+      if(typeof renderWhatsApp !== 'undefined') {
+        renderWhatsApp();
+      }
+      
+      // Inicializar scroll reveal
+      if(typeof initScrollReveal !== 'undefined') {
+        initScrollReveal();
+      }
+      
+      // Inicializar componentes
+      if(typeof ProductModal !== 'undefined' && ProductModal.build) {
+        ProductModal.build();
+      }
+      
+      if(typeof Lightbox !== 'undefined' && Lightbox.build) {
+        Lightbox.build();
+      }
+      
+      if(typeof Cart !== 'undefined' && Cart.buildPanel) {
+        Cart.buildPanel();
+      }
+      
+      // Variables de estado
+      let currentCat = 'todos';
+      let currentSearch = '';
+      
+      // Leer parámetro de URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCat = urlParams.get('cat');
+      if(paramCat) {
+        currentCat = paramCat;
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === currentCat);
+        });
+      }
+      
+      // Función para renderizar productos
+      function renderGrid() {
+        console.log('🔍 Renderizando grid, categoría:', currentCat);
+        
+        // Verificar que los productos existen
+        if(typeof AB_PRODUCTOS === 'undefined') {
+          console.error('AB_PRODUCTOS no está definido');
+          document.getElementById('catalog-grid').innerHTML = '<p style="text-align:center; color:red;">Error: No se pudieron cargar los productos.</p>';
+          return;
+        }
+        
+        // Obtener productos por categoría
+        let productos = getProductosByCategoria(currentCat);
+        console.log('Productos encontrados:', productos.length);
+        
+        // Aplicar búsqueda
+        if(currentSearch.trim()) {
+          const q = currentSearch.toLowerCase();
+          productos = productos.filter(p => 
+            p.nombre.toLowerCase().includes(q) || 
+            (p.descripcion && p.descripcion.toLowerCase().includes(q)) ||
+            (p.tags && p.tags.some(t => t.toLowerCase().includes(q)))
+          );
+          console.log('Búsqueda:', currentSearch, 'Resultados:', productos.length);
+        }
+        
+        const grid = document.getElementById('catalog-grid');
+        const noResults = document.getElementById('no-results');
+        
+        if(!productos.length) {
+          grid.innerHTML = '';
+          noResults.style.display = 'block';
+          return;
+        }
+        
+        noResults.style.display = 'none';
+        
+        // Verificar que renderProductCard existe
+        if(typeof renderProductCard === 'undefined') {
+          console.error('❌ renderProductCard no está definida');
+          grid.innerHTML = '<p style="text-align:center; color:red;">Error: Función de renderizado no disponible.</p>';
+          return;
+        }
+        
+        // Renderizar productos
+        grid.innerHTML = productos.map(p => renderProductCard(p)).join('');
+        
+        // Reiniciar scroll reveal para las nuevas tarjetas
+        if(typeof initScrollReveal !== 'undefined') {
+          initScrollReveal();
+        }
+      }
+      
+      // Event listeners
+      document.getElementById('filter-cats').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if(!btn) return;
+        currentCat = btn.dataset.cat;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid();
+      });
+      
+      let searchTimeout;
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          currentSearch = e.target.value;
+          renderGrid();
+        }, 300);
+      });
+      
+      // Cargar productos
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

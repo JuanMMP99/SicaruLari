@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería | Arte Bordado · Bordados a mano</title>
+  <meta name="description" content="Galería de trabajos reales: blusas bordadas, bolsas artesanales y bordados personalizados.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-text">
+        <p class="eyebrow" data-i18n="gallery.hero.eyebrow">Trabajos realizados</p>
+        <h1 data-i18n="gallery.hero.title">Nuestra <span>Galería</span></h1>
+        <p data-i18n="gallery.hero.desc">Cada foto es una pieza real, bordada a mano con paciencia y amor. Encuentra inspiración para tu próximo diseño.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-strip">
+    <div class="filter-inner">
+      <div class="filter-cats" id="gallery-filters">
+        <button class="filter-btn active" data-gcat="todos" data-i18n="gallery.filters.all">Todos</button>
+        <button class="filter-btn" data-gcat="blusas" data-i18n="gallery.filters.blusas">Blusas</button>
+        <button class="filter-btn" data-gcat="bolsas" data-i18n="gallery.filters.bolsas">Bolsas</button>
+        <button class="filter-btn" data-gcat="personalizados" data-i18n="gallery.filters.personalizados">Personalizados</button>
+      </div>
+    </div>
+  </div>
+
+  <section style="background: var(--sand-light);">
+    <div class="container">
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section style="background: var(--verde-olivo); color: white; padding: 64px 5%; text-align: center;">
+    <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:12px;" class="reveal" data-i18n="gallery.cta.title">¿Te gustó alguna pieza? 🪡</h3>
+    <p class="reveal reveal-delay-1" style="margin-bottom:28px;" data-i18n="gallery.cta.desc">Podemos bordar un diseño similar o crear algo completamente nuevo para ti.</p>
+    <a href="https://wa.me/521234567890?text=Hola!%20Vi%20su%20galería%20y%20quiero%20cotizar%20un%20bordado" target="_blank" class="btn btn-sand reveal reveal-delay-2" data-i18n="gallery.cta.btn">💬 Cotizar mi pieza</a>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/languages.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    renderHeader('galeria.html');
+    renderFooter();
+    
+    const galleryItems = [];
+    AB_PRODUCTOS.forEach(p => {
+      p.fotos.forEach(foto => {
+        galleryItems.push({ src: foto, caption: p.nombre, cat: p.categoria });
+      });
+    });
+
+    let currentGCat = 'todos';
+    
+    function renderGallery() {
+      const items = currentGCat === 'todos' ? galleryItems : galleryItems.filter(i => i.cat === currentGCat);
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = items.map((item, idx) => `
+        <div class="gallery-item reveal" data-gidx="${idx}" data-cat="${item.cat}">
+          <img src="${item.src}" alt="${item.caption}" loading="lazy" onerror="this.parentElement.style.background='var(--sand)';this.style.display='none'">
+          <div class="gallery-item-overlay">🔍</div>
+        </div>
+      `).join('');
+      
+      grid.querySelectorAll('.gallery-item').forEach((el, i) => {
+        el.addEventListener('click', () => {
+          const visibleItems = items;
+          Lightbox.open(visibleItems.map(x => ({ src: x.src, caption: x.caption })), i);
+        });
+      });
+      initScrollReveal();
+    }
+
+    document.getElementById('gallery-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if(!btn) return;
+      currentGCat = btn.dataset.gcat;
+      document.querySelectorAll('#gallery-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery();
+    });
+    
+    Lightbox.build();
+    renderGallery();
+  </script>
+</body>
+</html>

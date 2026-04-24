@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arte Bordado | Blusas y Bolsas Artesanales</title>
+  <meta name="description" content="Blusas y bolsas artesanales con bordado a mano. Diseños únicos, florales, geométricos y personalizados.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-eyebrow" data-i18n="home.eyebrow">Arte textil hecho a mano</span>
+      <h1 data-i18n="home.title">Bordados que <span>Cuentan Historias</span><br><em>en cada puntada</em></h1>
+      <p class="hero-desc" data-i18n="home.desc">Blusas y bolsas artesanales bordadas a mano con diseños exclusivos. Flores, geometría, nombres y mensajes especiales. Piezas únicas para quienes aman lo auténtico.</p>
+      <div class="hero-actions">
+        <a href="catalogo.html" class="btn btn-terracota" data-i18n="home.btnCatalog">Ver Catálogo</a>
+        <a href="contacto.html" class="btn btn-outline" data-i18n="home.btnOrder">Hacer un Pedido</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label" data-i18n="home.stats.pieces">Piezas bordadas</div></div>
+        <div class="stat-item"><div class="stat-num">5★</div><div class="stat-label" data-i18n="home.stats.rating">Clientas felices</div></div>
+        <div class="stat-item"><div class="stat-num">3-5d</div><div class="stat-label" data-i18n="home.stats.time">Tiempo de bordado</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img"></div>
+    </div>
+  </section>
+
+  <!-- AVISO ANTICIPACIÓN -->
+  <div class="anticipation-strip" style="background: var(--terracota); color: white; padding: 12px 5%; text-align: center;">
+    <p style="font-size: 0.85rem; font-weight: 600; margin: 0" data-i18n="anticipationStrip.text">🪡 <strong>Importante:</strong> Cada pieza es bordada a mano. Para pedidos personalizados, solicita con <strong>mínimo 5 días de anticipación</strong>.</p>
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <section class="cats-section">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="categories.title">Nuestras <span>Colecciones</span></h2>
+      <p class="section-sub reveal reveal-delay-1" data-i18n="categories.subtitle">Hechas a mano, puntada por puntada</p>
+      <div class="cats-grid">
+        <a href="catalogo.html?cat=blusas" class="cat-card reveal reveal-delay-1"><span class="cat-emoji"></span><h3 data-i18n="categories.blusas.name">Blusas Bordadas</h3><p data-i18n="categories.blusas.desc">Florales, geométricas, con nombre</p></a>
+        <a href="catalogo.html?cat=bolsas" class="cat-card reveal reveal-delay-2"><span class="cat-emoji"></span><h3 data-i18n="categories.bolsas.name">Bolsas Artesanales</h3><p data-i18n="categories.bolsas.desc">Ecológicas, únicas, con personalidad</p></a>
+        <a href="catalogo.html?cat=personalizados" class="cat-card reveal reveal-delay-3"><span class="cat-emoji"></span><h3 data-i18n="categories.personalizados.name">Personalizados</h3><p data-i18n="categories.personalizados.desc">Tu diseño, nombre o mensaje</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section style="background: var(--white)">
+    <div class="container">
+      <h2 class="section-title reveal">Más <span>Amados</span></h2>
+      <p class="section-sub reveal reveal-delay-1">Los favoritos de nuestra comunidad</p>
+      <div class="products-grid" id="featured-grid"></div>
+      <div style="text-align: center; margin-top: 40px"><a href="catalogo.html" class="btn btn-outline reveal">Ver Catálogo Completo →</a></div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section style="background: linear-gradient(135deg, var(--sand) 0%, rgba(217, 179, 136, 0.1) 100%);">
+    <div class="container">
+      <h2 class="section-title reveal">Hecho con <span>Amor y Paciencia</span></h2>
+      <p class="section-sub reveal reveal-delay-1">Cada puntada lleva tiempo, dedicación y cariño</p>
+      <div class="benefits-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+        <div class="benefit-card reveal"><div class="benefit-icon"></div><h4>100% Bordado a Mano</h4><p>Ninguna máquina industrial. Solo aguja, hilo y manos que saben bordar.</p></div>
+        <div class="benefit-card reveal"><div class="benefit-icon"></div><h4>Diseños Exclusivos</h4><p>Florales, geométricos, nombres: cada pieza es única y pensada para ti.</p></div>
+        <div class="benefit-card reveal"><div class="benefit-icon"></div><h4>Telas Naturales</h4><p>Algodón, lino y manta. Cómodas, transpirables y suaves con tu piel.</p></div>
+        <div class="benefit-card reveal"><div class="benefit-icon"></div><h4>Empaque Cuidado</h4><p>Tu pieza llega en una bolsa de tela reutilizable con esencia artesanal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="background: var(--terracota); color: white; text-align: center; padding: 72px 5%;">
+    <div style="max-width: 600px; margin: 0 auto">
+      <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: 16px;" class="reveal" data-i18n="cta.title">¿Quieres una pieza única? 🪡</h2>
+      <p class="reveal reveal-delay-1" style="margin-bottom: 32px;" data-i18n="cta.desc">Escríbenos por WhatsApp, cuéntanos tu idea y la bordamos especialmente para ti.</p>
+      <div class="reveal reveal-delay-2" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="catalogo.html" class="btn btn-sand" data-i18n="cta.btnCatalog">Ver Catálogo</a>
+        <a href="https://wa.me/521234567890?text=Hola!%20Quiero%20un%20bordado%20personalizado" target="_blank" class="btn btn-outline-light" data-i18n="cta.btnWhatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/languages.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      renderHeader('index.html');
+      renderFooter();
+      renderWhatsApp();
+      initScrollReveal();
+      renderWelcomeModal();
+      if(window.ProductModal) ProductModal.build();
+      if(window.Lightbox) Lightbox.build();
+      if(window.Cart) Cart.buildPanel();
+      const featuredIds = ['BL-001', 'BL-002', 'BO-001', 'PERS-001'];
+      const grid = document.getElementById('featured-grid');
+      if(grid && window.renderProductCard) {
+        const productos = featuredIds.map(id => getProductoById(id)).filter(Boolean);
+        grid.innerHTML = productos.map(p => renderProductCard(p)).join('');
+        initScrollReveal();
+      }
+    });
+  </script>
+</body>
+</html>
